@@ -1,0 +1,67 @@
+/* HELM brand: Direction C, Clean Modern (approved Dec 11, 2026).
+   One typeface (Instrument Sans), set big and tight; pill buttons; soft 14px corners.
+   Loaded last, so it overrides base.css, hero.css and site.css. */
+@font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(../fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:500;font-display:swap;src:url(../fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:600;font-display:swap;src:url(../fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+
+:root{--serif:"Instrument Sans",system-ui,sans-serif;--sans:"Instrument Sans",system-ui,sans-serif;--radius:14px}
+body{font-family:var(--sans);letter-spacing:-0.005em}
+
+/* Wordmark: HELM alone, bold and tight */
+.wordmark b{font-family:var(--sans);font-weight:600;letter-spacing:-0.01em;font-size:28px}
+.wordmark span{display:none}
+.report__top .wordmark b{font-size:22px}
+
+/* Headings: one weight, tight tracking, no italics */
+.hero h1,.page-head h1,.h2,.h3,.closing h2,.about__quote,.tier__name,.tier__price,.report__title h3,.berths b,
+.rows h3,.timeline h3,.phases h3,.form-done h2,.faq summary,.compare thead th,.neighborhoods,.week__when,
+.footer__tag,.menu nav a{font-weight:600;font-style:normal;letter-spacing:-0.03em}
+.hero h1{font-size:clamp(48px,6.2vw,96px);line-height:1}
+.page-head h1{font-size:clamp(44px,5.4vw,84px);line-height:1}
+.h2{font-size:clamp(36px,3.8vw,58px);line-height:1.04}
+.closing h2{font-size:clamp(42px,4.8vw,76px);line-height:1.02}
+.about__quote{font-size:clamp(28px,2.9vw,44px);line-height:1.15;letter-spacing:-0.025em}
+.h3,.service .h3{letter-spacing:-0.025em}
+.service .h3{font-size:clamp(28px,2.6vw,38px)}
+.tier__name{font-size:28px}
+.tier__price{font-size:52px;letter-spacing:-0.04em}
+.week__when{font-size:24px;letter-spacing:-0.02em}
+.week__when small{letter-spacing:0}
+.rows h3,.timeline h3,.phases h3{font-size:24px}
+.berths b{font-size:21px}
+.neighborhoods{font-size:24px;font-weight:500}
+.faq summary{font-size:21px;font-weight:500}
+.compare thead th{font-size:22px}
+.footer__tag{font-size:20px;font-weight:500}
+.menu nav a{font-size:32px;font-weight:500}
+.steps li::before,.expect li::before{font-family:var(--sans);font-weight:600;font-size:22px}
+.notice__mark{font-family:var(--sans);font-weight:600}
+.eyebrow{font-weight:500;letter-spacing:.16em}
+.kicker{font-weight:500}
+
+/* Pill buttons */
+.btn,.btn--primary,.btn--nav,.m-cta{border-radius:999px}
+.btn{padding:16px 30px}
+.btn--nav{padding:11px 20px}
+
+/* Soft corners on cards, reports and inset photos (never on full-bleed photos) */
+.tier--featured{border-radius:var(--radius)}
+.report{border-radius:var(--radius);transform:none}
+.report__photos .photo,.report__rec,.note-box,.week__day--finale .photo,.about__portrait,.choice label{border-radius:10px}
+.week__day--finale .photo,.about__portrait{border-radius:var(--radius)}
+.notice__card{border-radius:16px}
+.field input,.field select,.field textarea{font-family:var(--sans)}
+
+@media (max-width:900px){
+  .hero h1{font-size:42px;line-height:1.02}
+  .page-head h1{font-size:40px}
+  .h2{font-size:34px}
+  .closing h2{font-size:38px}
+  .about__quote{font-size:27px}
+  .service .h3{font-size:28px}
+  .tier__price{font-size:44px}
+  .wordmark b,.nav .wordmark b,.menu__top .wordmark b{font-size:24px}
+  .week__day--finale .photo,.about__portrait{border-radius:0}
+  .tier--featured{border-radius:0}
+}

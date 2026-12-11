@@ -37,13 +37,19 @@ Use these colors consistently throughout the website. Do not introduce unnecessa
 
 ## Typography
 
-Use a refined editorial serif for major headlines and a clean modern sans-serif for supporting text.
+Approved Dec 11, 2026: Direction C, "Clean Modern".
 
-Preferred initial pairing: Cormorant Garamond and Manrope.
+One typeface for everything: Instrument Sans (self-hosted in site/dist/fonts).
 
-Headlines should feel sophisticated and spacious. Body text must remain readable and accessible.
+Headlines are large, weight 600, sentence case, with tight tracking (about -0.03em). Body text is 400 at 16-18px. Use weight and size for hierarchy, never italics.
 
-Avoid excessive bold text, unnecessary uppercase headings, and generic SaaS typography.
+The wordmark is simply "HELM" in Instrument Sans 600.
+
+Avoid excessive bold text, unnecessary uppercase headings, and generic SaaS typography. Keep copy short: fewer words, more space.
+
+## Shape
+
+Buttons are pill-shaped (fully rounded). Cards, reports and inset photos use soft 14px corners. Full-bleed photos and page sections stay square.
 
 ## Layout
 
@@ -61,8 +67,8 @@ Avoid placing every piece of content inside a card.
 
 - Purple or blue gradients.
 - Glassmorphism.
-- Excessive rounded corners.
-- Pill-shaped buttons everywhere.
+- Rounded corners beyond the 14px card radius.
+- Pill shapes on anything other than buttons.
 - Generic three-column feature cards.
 - Excessive icons.
 - Floating decorative elements.

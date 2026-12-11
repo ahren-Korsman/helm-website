@@ -85,11 +85,12 @@ def page(file, title, desc, body, current=None, mbar=True):
 <title>{title}</title>
 {SEARCH if file=="index.html" else ""}
 <meta name="description" content="{desc}">
-<link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/hero.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/brand.css">
 </head>
 <body>
 {body.replace("{{NAV}}", nav(current))}
