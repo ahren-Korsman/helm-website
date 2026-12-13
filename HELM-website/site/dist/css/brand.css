@@ -69,3 +69,63 @@ body{font-family:var(--sans);letter-spacing:-0.005em}
 /* Closing section: keep the overlay above the photo so the text is always readable */
 .closing__scrim{z-index:1;background:linear-gradient(90deg,rgba(15,34,48,.94) 0%,rgba(15,34,48,.82) 42%,rgba(15,34,48,.45) 75%,rgba(15,34,48,.25) 100%)}
 @media (max-width:900px){.closing__scrim{background:linear-gradient(180deg,rgba(15,34,48,.82) 0%,rgba(15,34,48,.9) 100%)}}
+
+/* ---------- Live notification moment (plays once, ~2s after load) ---------- */
+.notice{--t0:2.2s;animation:notice-in 1s cubic-bezier(.3,1.45,.5,1) var(--t0) both}
+@keyframes notice-in{0%{opacity:0;transform:translateY(22px) scale(.96)}60%{opacity:1}100%{opacity:1;transform:none}}
+.notice__card{animation:notice-glow 1.6s ease-out calc(var(--t0) + .2s) both}
+@keyframes notice-glow{0%{box-shadow:0 0 0 0 rgba(185,163,132,.0),0 18px 40px rgba(10,22,31,.28)}30%{box-shadow:0 0 0 6px rgba(185,163,132,.35),0 24px 50px rgba(10,22,31,.32)}100%{box-shadow:0 0 0 0 rgba(185,163,132,0),0 18px 40px rgba(10,22,31,.28),0 2px 6px rgba(10,22,31,.12)}}
+
+/* Unread dot beside the time */
+.notice__dot{width:8px;height:8px;border-radius:50%;background:#B9A384;margin-left:auto;flex:none;position:relative;
+  animation:notice-dot .3s ease-out calc(var(--t0) + .5s) both}
+.notice__dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #B9A384;opacity:0;
+  animation:notice-ping 1.2s ease-out calc(var(--t0) + .6s) 3}
+.notice__dot + .notice__time{margin-left:8px}
+@keyframes notice-dot{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes notice-ping{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.8);opacity:0}}
+
+/* Typing indicator, then the message */
+.notice__body{position:relative}
+.notice__typing{position:absolute;left:0;top:4px;display:inline-flex;gap:5px;padding:9px 12px;border-radius:14px;background:#ECE6DA;
+  opacity:0;animation:notice-typing 1.2s ease calc(var(--t0) + .5s) both}
+.notice__typing i{width:7px;height:7px;border-radius:50%;background:#5E6569;animation:notice-bounce .9s ease-in-out infinite}
+.notice__typing i:nth-child(2){animation-delay:.15s}.notice__typing i:nth-child(3){animation-delay:.3s}
+@keyframes notice-typing{0%{opacity:0;transform:translateY(4px)}15%,80%{opacity:1;transform:none}100%{opacity:0;visibility:hidden}}
+@keyframes notice-bounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+.notice__msg{animation:notice-msg .5s ease-out calc(var(--t0) + 1.6s) both}
+@keyframes notice-msg{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Status checks tick in one by one */
+.notice__status{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.notice__status li{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;color:#2F5A3F;background:#E7EFE8;border-radius:999px;padding:4px 10px 4px 7px;
+  animation:notice-pop .45s cubic-bezier(.3,1.6,.5,1) both}
+.notice__status li:nth-child(1){animation-delay:calc(var(--t0) + 2.0s)}
+.notice__status li:nth-child(2){animation-delay:calc(var(--t0) + 2.2s)}
+.notice__status li:nth-child(3){animation-delay:calc(var(--t0) + 2.4s)}
+.notice__status svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes notice-pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .notice{--t0:1.4s;animation-name:notice-in-top}
+  @keyframes notice-in-top{0%{opacity:0;transform:translateY(-18px) scale(.97)}60%{opacity:1}100%{opacity:1;transform:none}}
+  .notice__status{margin-top:8px;gap:5px}
+  .notice__status li{font-size:11px;padding:3px 8px 3px 6px}
+  .notice__typing{padding:7px 10px;top:2px}
+  .notice__typing i{width:6px;height:6px}
+  .notice__dot{width:7px;height:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  .notice,.notice__card,.notice__dot,.notice__msg,.notice__status li{animation:none!important;opacity:1!important;transform:none!important}
+  .notice__dot::after{display:none}
+  .notice__typing{display:none}
+}
+
+/* Card starts compact and grows as the message arrives */
+.notice{width:396px}
+.notice__from{white-space:nowrap}
+.notice__body{min-height:34px}
+.notice__reveal{overflow:hidden;max-height:0;animation:notice-reveal .7s cubic-bezier(.2,.8,.2,1) calc(var(--t0) + 1.55s) forwards}
+@keyframes notice-reveal{to{max-height:240px}}
+@media (max-width:900px){.notice{width:auto}.notice__body{min-height:28px}}
+@media (prefers-reduced-motion:reduce){.notice__reveal{max-height:none;animation:none}}
