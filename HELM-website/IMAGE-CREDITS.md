@@ -2,9 +2,9 @@
 
 | Used for | Photographer | Unsplash page |
 |---|---|---|
-| Hero (desktop and mobile) | Nabil Naidu | https://unsplash.com/photos/5f-WJgRXkeU |
+| Hero (desktop and mobile) | Jesse Paul | https://unsplash.com/photos/QovHfbGanN4 |
 | Your Week, Saturday | Ruben Gruber | https://unsplash.com/photos/_YTZWbo9DiI |
-| Closing section | Mick Kirchman | https://unsplash.com/photos/Jj1xRhZFjnY |
+| Closing section (Naples Pier) | Richard Sagredo | https://unsplash.com/photos/LYfoWhqaEik |
 | Who We Serve, Service Area | Tamara Malaniy | https://unsplash.com/photos/5_hJ9WONS_U |
 | Report, About, Services | Isabela Kronemberger | https://unsplash.com/photos/7OZmrgsZqLM |
 | Report (outboard) | Drew Taylor | https://unsplash.com/photos/YxpkXsjfLTI |

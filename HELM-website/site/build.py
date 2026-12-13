@@ -31,6 +31,7 @@ IMG = {  # Free under the Unsplash License. Replace with your own photography ov
   "storm":    U + "1584820537082-8e19daff36bd",  # Daniel Lerman: storm over open water
   "marina":   U + "1631655104117-f1cfdf688772",  # Craig Cameron: Panama City dock at sunset
   "gulfdock": U + "1741208625121-b21773b7f035",  # Annie Tray-Gavin: Gulf docks at sunset
+  "pier":     U + "1609545402407-399eb6968a0b",  # Richard Sagredo: Naples Pier at sunset, boat heading out
 }
 def src(key, w=1600, extra=""):
     return f"{IMG[key]}?auto=format&fit=crop&q=72&w={w}{extra}"
@@ -111,7 +112,7 @@ def page_head(current, h1, lede, cap, img=None, pos="50% 50%"):
 </header>'''
 
 CLOSING = '''<section class="closing on-navy" aria-labelledby="closing-h">
-  ''' + photo("", "", img="sunset", w=2400, pos="60% 50%") + '''
+  ''' + photo("", "", img="pier", w=2400, pos="55% 55%") + '''
   <div class="closing__scrim" aria-hidden="true"></div>
   <div class="closing__inner">
     <h2 id="closing-h">Let’s talk about your boat.</h2>

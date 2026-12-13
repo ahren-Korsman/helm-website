@@ -65,3 +65,7 @@ body{font-family:var(--sans);letter-spacing:-0.005em}
   .week__day--finale .photo,.about__portrait{border-radius:0}
   .tier--featured{border-radius:0}
 }
+
+/* Closing section: keep the overlay above the photo so the text is always readable */
+.closing__scrim{z-index:1;background:linear-gradient(90deg,rgba(15,34,48,.94) 0%,rgba(15,34,48,.82) 42%,rgba(15,34,48,.45) 75%,rgba(15,34,48,.25) 100%)}
+@media (max-width:900px){.closing__scrim{background:linear-gradient(180deg,rgba(15,34,48,.82) 0%,rgba(15,34,48,.9) 100%)}}
