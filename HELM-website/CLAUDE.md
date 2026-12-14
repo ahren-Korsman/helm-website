@@ -1,4 +1,6 @@
-# HELM Marine Management — Design and Development Standards
+# Marine Only — Design and Development Standards
+
+Renamed from HELM Marine Management on Dec 14, 2026. Audience widened from luxury-only to all boat owners in Naples and Marco Island; copy is short and plain. Site rebuilt: Home, Pricing, Hurricane prep, About, Book a free boat check. Primary CTA: "Book a free boat check".
 
 ## Brand Identity
 
@@ -43,7 +45,7 @@ One typeface for everything: Instrument Sans (self-hosted in site/dist/fonts).
 
 Headlines are large, weight 600, sentence case, with tight tracking (about -0.03em). Body text is 400 at 16-18px. Use weight and size for hierarchy, never italics.
 
-The wordmark is simply "HELM" in Instrument Sans 600.
+The wordmark is "Marine Only" (capital M, capital O) in Instrument Sans 600. Domain: marineonly.com.
 
 Avoid excessive bold text, unnecessary uppercase headings, and generic SaaS typography. Keep copy short: fewer words, more space.
 
