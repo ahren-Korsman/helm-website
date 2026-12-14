@@ -25,7 +25,7 @@ def img(key, w=1600, q=72, extra=""):
 def nav(current, cta=True):
     links = "".join(f'<a href="{f}"{" aria-current=\"page\"" if f == current else ""}>{l}</a>' for f, l in NAV)
     return f'''<nav class="nav" aria-label="Primary">
-  <a class="mark" href="index.html">Marine Only</a>
+  <a class="mark" href="index.html"><img src="images/marineonly-logo-ivory.svg" alt="Marine Only" width="152" height="30"></a>
   <div class="nav__links">{links}</div>
   {f'<a class="btn btn--ghost" href="free-boat-check.html">{CTA}</a>' if cta else ''}
   <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
@@ -34,7 +34,7 @@ def nav(current, cta=True):
 def menu():
     links = '<a href="index.html">Home</a>' + "".join(f'<a href="{f}">{l}</a>' for f, l in NAV)
     return f'''<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="menu__top"><a class="mark" href="index.html">Marine Only</a><button class="menu__close" aria-label="Close menu"></button></div>
+  <div class="menu__top"><a class="mark" href="index.html"><img src="images/marineonly-logo-ivory.svg" alt="Marine Only" width="152" height="30"></a><button class="menu__close" aria-label="Close menu"></button></div>
   <nav aria-label="Mobile">{links}</nav>
   <div class="menu__foot"><a class="btn btn--light" href="free-boat-check.html">{CTA}</a><p>Or call {CONTACT['phone']}</p></div>
 </div>'''
@@ -43,7 +43,7 @@ def footer():
     c = CONTACT
     return f'''<footer class="footer"><div class="wrap">
   <div class="footer__top">
-    <div><span class="mark">Marine Only</span><p class="footer__tag">Boat care in {AREA}.</p></div>
+    <div><span class="mark"><img src="images/marineonly-logo-ivory.svg" alt="Marine Only" width="152" height="30"></span><p class="footer__tag">Boat care in {AREA}.</p></div>
     <div class="footer__cols">
       <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li>{"".join(f'<li><a href="{f}">{l}</a></li>' for f, l in NAV)}</ul></div>
       <div><h4>Contact</h4><ul><li><a href="{c['phone_href']}">{c['phone']}</a></li><li><a href="{c['email_href']}">{c['email']}</a></li><li><a href="free-boat-check.html">{CTA}</a></li></ul></div>
@@ -63,6 +63,9 @@ def page(file, title, desc, body, mbar=True):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#142B39">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/mo.css">
@@ -132,7 +135,7 @@ hero = f'''<header class="hero">
     </div>
     <aside class="notice" aria-label="Example text from Marine Only">
       <div class="notice__card">
-        <div class="notice__head"><span class="notice__app" aria-hidden="true">M</span><span class="notice__from">Marine Only</span><span class="notice__dot" aria-hidden="true"></span><time class="notice__time">Sat 7:12 AM</time></div>
+        <div class="notice__head"><span class="notice__app" aria-hidden="true"><img src="images/marineonly-mark-ivory.svg" alt=""></span><span class="notice__from">Marine Only</span><span class="notice__dot" aria-hidden="true"></span><time class="notice__time">Sat 7:12 AM</time></div>
         <div class="notice__body">
           <span class="notice__typing" aria-hidden="true"><i></i><i></i><i></i></span>
           <div class="notice__reveal"><p class="notice__msg">Morning! Fuel’s topped off, drinks are on ice and the covers are off. She’s ready when you are.</p>
@@ -184,7 +187,7 @@ home = hero + f'''
   </div>
   <div>
     <article class="report" data-reveal="report" aria-label="Sample visit report">
-      <div class="report__top"><span class="mark">Marine Only</span><p class="report__meta">Visit report<br>Mon, Mar 9 · 10:00 AM</p></div>
+      <div class="report__top"><img class="report__logo" src="images/marineonly-logo-navy.svg" alt="Marine Only" width="112" height="22"><p class="report__meta">Visit report<br>Mon, Mar 9 · 10:00 AM</p></div>
       <div class="report__title"><h3>34′ center console</h3><span class="ok">All good</span></div>
       <div class="report__photos"><span class="scan" aria-hidden="true"></span><img src="{img('lift', 600)}" alt="Boat at its dock" loading="lazy"><img src="{img('helm', 300)}" alt="Helm" loading="lazy"><img src="{img('outboard', 300)}" alt="Outboard engine" loading="lazy"></div>
       <div class="report__rows"><div><span>Batteries</span><span>12.7 V</span></div><div><span>Bilge</span><span>Dry, pump tested</span></div><div><span>Engine hours</span><span>412.3</span></div><div><span>Lift and lines</span><span>Good</span></div></div>
