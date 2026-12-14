@@ -49,7 +49,7 @@ def footer():
       <div><h4>Contact</h4><ul><li><a href="{c['phone_href']}">{c['phone']}</a></li><li><a href="{c['email_href']}">{c['email']}</a></li><li><a href="free-boat-check.html">{CTA}</a></li></ul></div>
     </div>
   </div>
-  <p class="footer__base">&copy; 2026 Marine Only. {AREA}, Florida.</p>
+  <p class="footer__base">&copy; 2026 Marine Only. {AREA}, Florida. <a href="privacy.html" style="margin-left:12px;border-bottom:1px solid currentColor">Privacy</a></p>
 </div></footer>'''
 
 MBAR = f'<div class="m-bar"><a class="btn btn--dark" href="free-boat-check.html">{CTA}</a></div>'
@@ -323,6 +323,23 @@ form = head("free-boat-check.html", "Book a free boat check", "Tell us about you
 </div></section>
 </main>'''
 page("free-boat-check.html", "Book a free boat check | Marine Only", f"Book a free boat check at your dock in {AREA}, Florida.", form, mbar=False)
+
+# ---------------------------------------------------------------- Privacy
+privacy = head("privacy.html", "Privacy policy", "Last updated December 14, 2026.") + f'''
+<main>
+<section class="sec"><div class="wrap prose" style="max-width:760px">
+<p>Marine Only ("we") respects your privacy. This page explains what we collect and how we use it.</p>
+<h2 class="h2" style="font-size:28px;margin-top:40px">What we collect</h2>
+<p>When you fill out a form on this website or on Facebook or Instagram, we collect what you enter: your name, phone number, email, and details about your boat, such as its make, length, where it is kept and your area.</p>
+<h2 class="h2" style="font-size:28px;margin-top:40px">How we use it</h2>
+<p>Only to contact you about your request, set up a free boat check, and provide and bill the services you choose. We may send occasional updates about our services, and you can ask us to stop at any time.</p>
+<h2 class="h2" style="font-size:28px;margin-top:40px">What we don't do</h2>
+<p>We do not sell or rent your information. We share it only with services that help us run the business, such as our website and form host, and only as needed to do that.</p>
+<h2 class="h2" style="font-size:28px;margin-top:40px">Your choices</h2>
+<p>Ask us to update or delete your information anytime by emailing {CONTACT['email']} or calling {CONTACT['phone']}.</p>
+</div></section>
+</main>'''
+page("privacy.html", "Privacy policy | Marine Only", "How Marine Only collects and uses your information.", privacy)
 
 # Old HELM addresses point to the new pages
 (DIST / "_redirects").write_text("""/memberships.html   /pricing.html   301
