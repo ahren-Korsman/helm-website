@@ -36,7 +36,7 @@ def menu():
     return f'''<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top"><a class="mark" href="index.html"><img src="images/marineonly-logo-ivory.svg" alt="Marine Only" width="152" height="30"></a><button class="menu__close" aria-label="Close menu"></button></div>
   <nav aria-label="Mobile">{links}</nav>
-  <div class="menu__foot"><a class="btn btn--light" href="free-boat-check.html">{CTA}</a><p>Or call {CONTACT['phone']}</p></div>
+  <div class="menu__foot"><a class="btn btn--light" href="free-boat-check.html">{CTA}</a><p>Or call or text {CONTACT['phone']}</p></div>
 </div>'''
 
 def footer():
@@ -52,6 +52,7 @@ def footer():
   <p class="footer__base">&copy; 2026 Marine Only. {AREA}, Florida. <a href="privacy.html" style="margin-left:12px;border-bottom:1px solid currentColor">Privacy</a></p>
 </div></footer>'''
 
+LD = '<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://marineonly.com/#business", "name": "Marine Only", "description": "Boat care and management across Southwest Florida: cleaning, checks, maintenance coordination, trip prep and hurricane prep, with a photo report after every visit.", "url": "https://marineonly.com/", "telephone": "+1-952-484-1794", "email": "ahren@marineonly.com", "logo": "https://marineonly.com/images/og-image.png", "image": "https://marineonly.com/images/og-image.png", "priceRange": "$299-$999", "founder": {"@type": "Person", "name": "Ahren Reistad"}, "address": {"@type": "PostalAddress", "addressRegion": "FL", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Naples, FL"}, {"@type": "City", "name": "Marco Island, FL"}, {"@type": "City", "name": "Bonita Springs, FL"}, {"@type": "City", "name": "Estero, FL"}, {"@type": "City", "name": "Fort Myers, FL"}, {"@type": "City", "name": "Fort Myers Beach, FL"}, {"@type": "City", "name": "Cape Coral, FL"}, {"@type": "City", "name": "Sanibel, FL"}, {"@type": "City", "name": "Punta Gorda, FL"}], "sameAs": ["https://www.instagram.com/marineonly.swfl/"], "makesOffer": [{"@type": "Offer", "name": "Essential membership", "price": "299", "priceCurrency": "USD", "description": "2 visits a month with checks and a photo report."}, {"@type": "Offer", "name": "Signature membership", "price": "499", "priceCurrency": "USD", "description": "4 visits a month, monthly rinse, repairs and fuel booked, trip prep. Launch price."}, {"@type": "Offer", "name": "Reserve membership", "price": "999", "priceCurrency": "USD", "description": "4 visits a month, monthly full wash, trip preps and cleanups."}]}</script>'
 MBAR = f'<div class="m-bar"><a class="btn btn--dark" href="free-boat-check.html">{CTA}</a></div>'
 
 def page(file, title, desc, body, mbar=True):
@@ -80,6 +81,7 @@ def page(file, title, desc, body, mbar=True):
 <link rel="preload" href="fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/mo.css">
+{LD if file == "index.html" else ""}{'<meta name="robots" content="noindex">' if file == "thanks.html" else ""}
 </head>
 <body>
 {body}
@@ -98,11 +100,43 @@ CLOSING = f'''<section class="closing" aria-labelledby="closing-h">
   <div class="wrap">
     <h2 id="closing-h" data-reveal>Let’s take a look at your boat.</h2>
     <p>We’ll come to your dock, check your boat over for free and send you a photo report. No pressure, no contract.</p>
-    <div class="closing__cta"><a class="btn btn--light" href="free-boat-check.html">{CTA}</a><a class="tlink tlink--light" href="{CONTACT['phone_href']}">Or call {CONTACT['phone']}</a></div>
+    <div class="closing__cta"><a class="btn btn--light" href="free-boat-check.html">{CTA}</a><a class="tlink tlink--light" href="{CONTACT['phone_href']}">Or call or text {CONTACT['phone']}</a></div>
   </div>
 </section>'''
 
 CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+
+
+# ---------------------------------------------------------------- Service area map
+def _xy(lon, lat, W=560, H=640):
+    return ((lon + 82.45) / 1.2 * W, (27.05 - lat) / 1.25 * H)
+COAST = [(-82.40,27.05),(-82.33,26.95),(-82.27,26.86),(-82.20,26.78),(-82.10,26.78),(-82.05,26.93),(-81.98,26.92),
+ (-82.00,26.80),(-82.04,26.70),(-82.01,26.60),(-81.97,26.55),(-81.92,26.52),(-81.86,26.61),(-81.84,26.64),(-81.88,26.57),
+ (-81.90,26.50),(-81.96,26.46),(-81.88,26.40),(-81.86,26.33),(-81.82,26.22),(-81.81,26.14),(-81.79,26.05),(-81.76,25.98),
+ (-81.73,25.92),(-81.65,25.90),(-81.55,25.88),(-81.40,25.85),(-81.25,25.82)]
+SANIBEL = [(-82.18,26.49),(-82.10,26.45),(-82.02,26.43),(-82.03,26.45),(-82.11,26.48)]
+PINE = [(-82.13,26.72),(-82.09,26.71),(-82.07,26.60),(-82.09,26.52),(-82.12,26.56)]
+TOWNS = [("Punta Gorda",-82.05,26.93,"r"),("Cape Coral",-81.95,26.58,"l"),("Fort Myers",-81.87,26.64,"r"),
+ ("Sanibel",-82.10,26.455,"l"),("Fort Myers Beach",-81.95,26.45,"b"),("Estero",-81.81,26.43,"r"),
+ ("Bonita Springs",-81.78,26.34,"r"),("Naples",-81.79,26.14,"r"),("Marco Island",-81.72,25.94,"r")]
+def _poly(pts): return " ".join(f"{x:.1f},{y:.1f}" for x,y in (_xy(*q) for q in pts))
+def service_map():
+    land = _poly(COAST + [(-81.25,27.05)])
+    dots = []
+    for name,lon,lat,side in TOWNS:
+        x,y = _xy(lon,lat)
+        tx = x + 14 if side == "r" else (x - 14 if side == "l" else x)
+        anchor = {"r": "start", "l": "end", "b": "middle"}[side]
+        dots.append(f'<g class="town"><circle class="town__glow" cx="{x:.1f}" cy="{y:.1f}" r="14"></circle><circle class="town__dot" cx="{x:.1f}" cy="{y:.1f}" r="5"></circle>'
+                    f'<text x="{tx:.1f}" y="{(y+30 if side == "b" else y+5):.1f}" text-anchor="{anchor}">{name}</text></g>')
+    return f'''<svg class="areamap" viewBox="0 0 560 640" role="img" aria-label="Map of Southwest Florida showing our service area from Punta Gorda to Marco Island">
+<rect width="560" height="640" class="areamap__water"></rect>
+<polygon points="{land}" class="areamap__land"></polygon>
+<polygon points="{_poly(SANIBEL)}" class="areamap__land"></polygon>
+<polygon points="{_poly(PINE)}" class="areamap__land"></polygon>
+<text x="60" y="560" class="areamap__gulf">Gulf of Mexico</text>
+{"".join(dots)}
+</svg>'''
 
 # ---------------------------------------------------------------- Plans
 # SALE: plan key -> sale price. The regular price is shown crossed out. Remove an entry to end the sale.
@@ -163,6 +197,12 @@ DO = [("Keep it clean", "Washes, rinses and interior wipe-downs."),
       ("Handle the hassle", "We book mechanics, detailers and fuel, and meet them at your dock."),
       ("Get it ready", "Fueled, iced and uncovered before you go. Cleaned up after.")]
 
+HOME_FAQ = [("Is there a contract?", "No. Memberships are month to month. Switch plans or cancel anytime."),
+ ("Is the boat check really free?", "Yes. We come to your dock or slip, look the boat over and send you a photo report. No obligation."),
+ ("What if I'm not in Florida?", "That's who we're built for. You get a photo report after every visit and a text when something needs you, and we'll have the boat ready when you're back."),
+ ("What size boats do you take?", "Membership prices are for boats up to 30 feet. Bigger boats get a price at the free check, based on the time they need."),
+ ("What isn't included?", "Fuel, parts, repairs and outside services. We always tell you the price first and only go ahead with your OK."),
+ ("What areas do you cover?", "Southwest Florida, from Punta Gorda and Cape Coral down through Fort Myers, Bonita, Naples and Marco Island. Not sure? Just ask.")]
 home = hero + f'''
 <main>
 <section class="sec" id="what-we-do" aria-labelledby="do-h"><div class="wrap do">
@@ -206,6 +246,21 @@ home = hero + f'''
     </article>
     <p class="report__sample">Sample report.</p>
   </div>
+</div></section>
+
+<section class="sec navy" id="area" aria-labelledby="area-h"><div class="wrap area">
+  <div>
+    <h2 class="h2" id="area-h" data-reveal>Across Southwest Florida.</h2>
+    <p class="lead">Private docks, lifts, community slips and marinas, from Punta Gorda down to Marco Island.</p>
+    <ul class="area__towns" data-reveal="stagger">{"".join(f"<li>{t[0]}</li>" for t in TOWNS)}</ul>
+    <p class="area__ask">Not sure we cover you? <a class="tlink tlink--light" href="{CONTACT['phone_href']}">Call or text {CONTACT['phone']}</a></p>
+  </div>
+  <div class="area__map" data-reveal="zoom">{service_map()}</div>
+</div></section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h"><div class="wrap split">
+  <div><h2 class="h2" id="faq-h" data-reveal>Questions</h2><p class="lead">Anything else, just ask.</p></div>
+  <div class="faq" data-reveal="stagger">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in HOME_FAQ)}</div>
 </div></section>
 ''' + CLOSING + "\n</main>"
 page("index.html", f"Marine Only | Boat care and management in {AREA}, FL",
@@ -297,7 +352,7 @@ about = head("about.html", "Local boaters, looking after your boat.", "Marine On
 </div></section>
 <section class="sec"><div class="wrap split">
   <div><h2 class="h2">Where we work</h2></div>
-  <div class="prose"><p>Across {AREA}: private docks, lifts, community slips and marinas. Not sure we cover you? Just ask.</p></div>
+  <div class="prose"><p>Across {AREA}, from Punta Gorda to Marco Island: private docks, lifts, community slips and marinas. Not sure we cover you? Call or text {CONTACT['phone']}.</p></div>
 </div></section>
 </main>''' + CLOSING
 page("about.html", "About | Marine Only", f"Marine Only is a local boat care company in {AREA}, founded by Ahren Reistad.", about)
@@ -308,7 +363,7 @@ form = head("free-boat-check.html", "Book a free boat check", "Tell us about you
     '<a class="btn btn--ghost" href="free-boat-check.html">Book a free boat check</a>', "") + f'''
 <main>
 <section class="sec"><div class="wrap form-wrap">
-  <form id="check-form" name="consultation" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+  <form id="check-form" name="consultation" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" novalidate>
     <input type="hidden" name="form-name" value="consultation">
     <p hidden><label>Leave this empty <input name="bot-field"></label></p>
     <div class="form-body">
@@ -329,7 +384,7 @@ form = head("free-boat-check.html", "Book a free boat check", "Tell us about you
   <aside class="aside">
     <h2>What happens next</h2>
     <ol><li><b>We call you</b>Usually the same day.</li><li><b>We check your boat</b>Free, at your dock or slip.</li><li><b>You get a report</b>Photos, notes and a plan recommendation.</li></ol>
-    <div class="aside__contact"><p>Rather talk now?</p><a class="tlink" href="{c['phone_href']}">{c['phone']}</a><a class="tlink" href="{c['email_href']}">{c['email']}</a></div>
+    <div class="aside__contact"><p>Rather talk now? Call or text.</p><a class="tlink" href="{c['phone_href']}">{c['phone']}</a><a class="tlink" href="{c['email_href']}">{c['email']}</a></div>
   </aside>
 </div></section>
 </main>'''
@@ -351,6 +406,28 @@ privacy = head("privacy.html", "Privacy policy", "Last updated December 14, 2026
 </div></section>
 </main>'''
 page("privacy.html", "Privacy policy | Marine Only", "How Marine Only collects and uses your information.", privacy)
+
+# ---------------------------------------------------------------- Thanks
+thanks = head("thanks.html", "Got it. Talk soon.", "Ahren will call you, usually the same day, to set up your free boat check.") + f'''
+<main>
+<section class="sec"><div class="wrap split">
+  <div><h2 class="h2">What happens next</h2></div>
+  <div>
+    <ul class="rows">
+      <li><h3>We call you</h3><p>Usually the same day, from {CONTACT['phone']}. Save the number so you know it's us.</p></li>
+      <li><h3>We check your boat</h3><p>Free, at your dock or slip. About 20 minutes.</p></li>
+      <li><h3>You get a photo report</h3><p>Photos, what we found and which membership we'd recommend. No pressure.</p></li>
+    </ul>
+    <div class="closing__cta" style="margin-top:36px"><a class="btn btn--dark" href="{CONTACT['phone_href']}">Call or text {CONTACT['phone']}</a><a class="tlink" href="index.html">Back to home</a></div>
+  </div>
+</div></section>
+</main>'''
+page("thanks.html", "Thanks | Marine Only", "Your free boat check request is in.", thanks, mbar=False)
+
+pages_public = ["", "pricing", "hurricane-preparedness", "about", "free-boat-check", "privacy"]
+(DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  "".join(f"  <url><loc>https://marineonly.com/{u}</loc><lastmod>2026-12-15</lastmod></url>\n" for u in pages_public) + "</urlset>\n")
+(DIST / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /thanks\n\nSitemap: https://marineonly.com/sitemap.xml\n")
 
 # Old HELM addresses point to the new pages
 (DIST / "_redirects").write_text("""/memberships.html   /pricing.html   301

@@ -87,7 +87,7 @@
       const fail = form.querySelector('.form-fail');
       btn.disabled = true; btn.textContent = 'Sending…'; fail.hidden = true;
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-        .then((r) => { if (!r.ok) throw new Error(r.status); form.classList.add('is-sent'); form.querySelector('.form-done').focus(); })
+        .then((r) => { if (!r.ok) throw new Error(r.status); window.location.href = '/thanks'; })
         .catch(() => { fail.hidden = false; btn.disabled = false; btn.textContent = 'Book a free boat check'; });
     });
   }
