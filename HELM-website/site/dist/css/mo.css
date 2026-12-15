@@ -287,7 +287,7 @@ form.is-sent .form-done{display:block}
   .steps p{margin-top:6px}
   .plans{grid-template-columns:1fr;margin-top:36px;gap:16px}
   .plan,.plan+.plan{border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
-  .plan--pick{margin:0;order:-1;border:0}
+  .plan--pick{margin:0;border:0}
   .plan__price{font-size:46px;margin-top:20px}
   .plan ul{margin:22px 0 26px}
   .plan .btn{width:100%}
