@@ -62,6 +62,17 @@ def page(file, title, desc, body, mbar=True):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="https://marineonly.com/{'' if file=='index.html' else file.replace('.html','')}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marine Only">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="https://marineonly.com/{'' if file=='index.html' else file.replace('.html','')}">
+<meta property="og:image" content="https://marineonly.com/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marine Only. Boat ownership made easy.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#142B39">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -304,9 +315,9 @@ form = head("free-boat-check.html", "Book a free boat check", "Tell us about you
       <div class="fields">
         <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><p class="err" aria-live="polite"></p></div>
         <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required><p class="err" aria-live="polite"></p></div>
-        <div class="field field--full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><p class="err" aria-live="polite"></p></div>
-        <div class="field"><label for="f-boat">Boat <small>(make, model, length)</small></label><input id="f-boat" name="boat" placeholder="e.g. 28′ Grady-White"></div>
-        <div class="field"><label for="f-kept">Where is it kept?</label><select id="f-kept" name="kept" required><option value="">Select</option><option>Dock or lift at home</option><option>Community or condo slip</option><option>Marina</option><option>Trailer or dry storage</option><option>Other</option></select><p class="err" aria-live="polite"></p></div>
+        <div class="field field--full"><label for="f-email">Email <small>(optional)</small></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="f-boat">Boat <small>(optional)</small></label><input id="f-boat" name="boat" placeholder="Make and length, e.g. 28′ Grady-White"></div>
+        <div class="field"><label for="f-kept">Where is it kept? <small>(optional)</small></label><select id="f-kept" name="kept"><option value="">Select</option><option>Dock or lift at home</option><option>Community or condo slip</option><option>Marina</option><option>Trailer or dry storage</option><option>Other</option></select></div>
         <div class="field field--full"><label for="f-plan">Membership you’re interested in <small>(optional)</small></label><select id="f-plan" name="membership"><option value="unsure">Not sure yet</option><option value="essential">Essential, $299</option><option value="signature">Signature, ${now_price("signature","599")}</option><option value="reserve">Reserve, $999</option></select></div>
         <div class="field field--full"><label for="f-notes">Anything else? <small>(optional)</small></label><textarea id="f-notes" name="notes" placeholder="Neighborhood or marina, when you’re in town, what you need help with."></textarea></div>
       </div>
