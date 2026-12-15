@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).parent
 DIST = ROOT / "dist"
 
 CONTACT = {"phone": "(952) 484-1794", "phone_href": "tel:+19524841794",
-           "email": "ahrenreistad@gmail.com", "email_href": "mailto:ahrenreistad@gmail.com"}
+           "email": "ahren@marineonly.com", "email_href": "mailto:ahren@marineonly.com"}
 AREA = "Southwest Florida"
 CTA = "Book a free boat check"
 
