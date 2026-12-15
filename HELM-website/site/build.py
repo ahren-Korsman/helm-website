@@ -36,7 +36,7 @@ def menu():
     return f'''<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu__top"><a class="mark" href="index.html"><img src="images/marineonly-logo-ivory.svg" alt="Marine Only" width="152" height="30"></a><button class="menu__close" aria-label="Close menu"></button></div>
   <nav aria-label="Mobile">{links}</nav>
-  <div class="menu__foot"><a class="btn btn--light" href="free-boat-check.html">{CTA}</a><p>Or call or text {CONTACT['phone']}</p></div>
+  <div class="menu__foot"><a class="btn btn--light" href="free-boat-check.html">{CTA}</a><p>Call or text {CONTACT['phone']}</p></div>
 </div>'''
 
 def footer():
@@ -100,7 +100,7 @@ CLOSING = f'''<section class="closing" aria-labelledby="closing-h">
   <div class="wrap">
     <h2 id="closing-h" data-reveal>Let’s take a look at your boat.</h2>
     <p>We’ll come to your dock, check your boat over for free and send you a photo report. No pressure, no contract.</p>
-    <div class="closing__cta"><a class="btn btn--light" href="free-boat-check.html">{CTA}</a><a class="tlink tlink--light" href="{CONTACT['phone_href']}">Or call or text {CONTACT['phone']}</a></div>
+    <div class="closing__cta"><a class="btn btn--light" href="free-boat-check.html">{CTA}</a><a class="tlink tlink--light" href="{CONTACT['phone_href']}">Call or text {CONTACT['phone']}</a></div>
   </div>
 </section>'''
 
@@ -110,33 +110,38 @@ CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19
 # ---------------------------------------------------------------- Service area map
 def _xy(lon, lat, W=560, H=640):
     return ((lon + 82.45) / 1.2 * W, (27.05 - lat) / 1.25 * H)
-COAST = [(-82.40,27.05),(-82.33,26.95),(-82.27,26.86),(-82.20,26.78),(-82.10,26.78),(-82.05,26.93),(-81.98,26.92),
- (-82.00,26.80),(-82.04,26.70),(-82.01,26.60),(-81.97,26.55),(-81.92,26.52),(-81.86,26.61),(-81.84,26.64),(-81.88,26.57),
- (-81.90,26.50),(-81.96,26.46),(-81.88,26.40),(-81.86,26.33),(-81.82,26.22),(-81.81,26.14),(-81.79,26.05),(-81.76,25.98),
- (-81.73,25.92),(-81.65,25.90),(-81.55,25.88),(-81.40,25.85),(-81.25,25.82)]
-SANIBEL = [(-82.18,26.49),(-82.10,26.45),(-82.02,26.43),(-82.03,26.45),(-82.11,26.48)]
-PINE = [(-82.13,26.72),(-82.09,26.71),(-82.07,26.60),(-82.09,26.52),(-82.12,26.56)]
-TOWNS = [("Punta Gorda",-82.05,26.93,"r"),("Cape Coral",-81.95,26.58,"l"),("Fort Myers",-81.87,26.64,"r"),
- ("Sanibel",-82.10,26.455,"l"),("Fort Myers Beach",-81.95,26.45,"b"),("Estero",-81.81,26.43,"r"),
- ("Bonita Springs",-81.78,26.34,"r"),("Naples",-81.79,26.14,"r"),("Marco Island",-81.72,25.94,"r")]
-def _poly(pts): return " ".join(f"{x:.1f},{y:.1f}" for x,y in (_xy(*q) for q in pts))
+COAST = [(-82.30,27.05),(-82.22,26.90),(-82.12,26.75),(-82.05,26.62),(-82.00,26.52),(-81.93,26.42),(-81.86,26.30),
+ (-81.82,26.18),(-81.80,26.08),(-81.76,25.98),(-81.70,25.90),(-81.55,25.86),(-81.35,25.82),(-81.25,25.81)]
+SANIBEL = [(-82.17,26.485),(-82.10,26.455),(-82.02,26.438),(-82.03,26.452),(-82.11,26.472)]
+TOWNS = [("Punta Gorda",-82.05,26.93,"r"),("Cape Coral",-81.96,26.60,"r"),("Fort Myers",-81.87,26.66,"r"),
+ ("Sanibel",-82.10,26.47,"l"),("Fort Myers Beach",-81.93,26.43,"r"),("Estero",-81.81,26.48,"r"),
+ ("Bonita Springs",-81.78,26.34,"r"),("Naples",-81.78,26.14,"r"),("Marco Island",-81.72,25.94,"r")]
+def _smooth(pts, closed=False):
+    P=[_xy(*q) for q in pts]
+    P = (P[-1:]+P+P[:2]) if closed else ([P[0]]+P+[P[-1]])
+    d=f"M{P[1][0]:.1f},{P[1][1]:.1f}"
+    for i in range(1,len(P)-2):
+        p0,p1,p2,p3=P[i-1],P[i],P[i+1],P[i+2]
+        c1=(p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6); c2=(p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6)
+        d+=f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}"
+    return d
 def service_map():
-    land = _poly(COAST + [(-81.25,27.05)])
+    coast=_smooth(COAST)
     dots = []
     for name,lon,lat,side in TOWNS:
         x,y = _xy(lon,lat)
-        tx = x + 14 if side == "r" else (x - 14 if side == "l" else x)
-        anchor = {"r": "start", "l": "end", "b": "middle"}[side]
+        tx = x + 14 if side == "r" else x - 14
+        anchor = "start" if side == "r" else "end"
         dots.append(f'<g class="town"><circle class="town__glow" cx="{x:.1f}" cy="{y:.1f}" r="14"></circle><circle class="town__dot" cx="{x:.1f}" cy="{y:.1f}" r="5"></circle>'
-                    f'<text x="{tx:.1f}" y="{(y+30 if side == "b" else y+5):.1f}" text-anchor="{anchor}">{name}</text></g>')
-    return f'''<svg class="areamap" viewBox="0 0 560 640" role="img" aria-label="Map of Southwest Florida showing our service area from Punta Gorda to Marco Island">
+                    f'<text x="{tx:.1f}" y="{y+5:.1f}" text-anchor="{anchor}">{name}</text></g>')
+    return f"""<svg class="areamap" viewBox="0 0 560 640" role="img" aria-label="Map of Southwest Florida showing our service area from Punta Gorda to Marco Island">
 <rect width="560" height="640" class="areamap__water"></rect>
-<polygon points="{land}" class="areamap__land"></polygon>
-<polygon points="{_poly(SANIBEL)}" class="areamap__land"></polygon>
-<polygon points="{_poly(PINE)}" class="areamap__land"></polygon>
+<path d="{coast} L560,640 L560,0 Z" class="areamap__land"></path>
+<path d="{coast}" class="areamap__coast"></path>
+<path d="{_smooth(SANIBEL, closed=True)} Z" class="areamap__land areamap__isle"></path>
 <text x="60" y="560" class="areamap__gulf">Gulf of Mexico</text>
 {"".join(dots)}
-</svg>'''
+</svg>"""
 
 # ---------------------------------------------------------------- Plans
 # SALE: plan key -> sale price. The regular price is shown crossed out. Remove an entry to end the sale.
