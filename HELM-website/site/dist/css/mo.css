@@ -452,3 +452,18 @@ html:not(.js) .sale-tag{opacity:1}
 @media (max-width:900px){.town text{font-size:18px}}
 .hero__trust{margin-top:22px;font-size:15px;color:rgba(244,240,231,.72);animation:rise 1.1s cubic-bezier(.2,.7,.1,1) .85s both}
 @media (max-width:900px){.hero__trust{margin-top:12px;text-align:center;font-size:13.5px}}
+/* Compare table: stacked rows on phones, no sideways scroll */
+@media (max-width:700px){
+.compare-wrap{overflow:visible}
+.compare{min-width:0;display:block}
+.compare thead,.compare tbody{display:block}
+.compare thead{position:sticky;top:59px;z-index:2;background:var(--paper)}
+.compare tr{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.compare th,.compare td{border-bottom:0;padding:10px 4px}
+.compare thead th:first-child{display:none}
+.compare thead th{font-size:15.5px;text-align:center}
+.compare tbody th{grid-column:1/-1;padding:14px 0 0;text-align:left;font-weight:500;color:var(--navy);font-size:15px}
+.compare tbody td{padding:6px 4px 14px;font-size:14px}
+.compare td:nth-child(3){background:none}
+.compare tbody td:nth-child(3){color:var(--champ-text)}
+}
